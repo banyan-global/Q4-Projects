@@ -1041,8 +1041,8 @@ function renderDash(){
   cAll.forEach(function(x){allN+=x.count;if(x.date===td){tdN+=x.count;tdC++}if(x.date>=IMPACT_START&&x.date<=td){cumN+=x.count;cumD[x.date]=1}});
   h+='<div class="card glow impact"><div class="ch"><h3>🌱 أثر العطاء</h3><span class="tag">عدد المتدربين من جدول الدورات</span></div>'
     +'<p class="iq">للعطاء أثرٌ يتجاوز الأرقام .. ولكل معرفة نغرسها أثرٌ يمتد في حياة الآخرين</p><div class="itiles num">'
-    +'<div class="it main"><span class="il">متدربو اليوم</span><b>'+fmtN(tdN)+'</b><span class="is">'+(tdC?"من خلال "+plural(tdC,"دورة","دورات"):"لا يوجد تدريب مسجّل اليوم")+'</span></div>'
-    +'<div class="it"><span class="il">إجمالي المتدربين</span><b>'+fmtN(cumN)+'</b><span class="is">تراكمي منذ 26 نوفمبر · '+plural(Object.keys(cumD).length,"يوم","أيام")+' تدريب</span></div>'
+    +'<div class="it main"><span class="il">متدربو اليوم</span><b>'+fmtN(tdN)+'</b><span class="is">'+(tdC?"من خلال "+(tdC===1?"دورة واحدة":tdC===2?"دورتين":plural(tdC,"دورة","دورات")):"لا يوجد تدريب مسجّل اليوم")+'</span></div>'
+    +'<div class="it"><span class="il">إجمالي المتدربين</span><b>'+fmtN(cumN)+'</b><span class="is">تراكمي منذ 26 نوفمبر · '+(Object.keys(cumD).length<=1?"أول يوم تدريب":plural(Object.keys(cumD).length,"يوم","أيام")+" تدريب")+'</span></div>'
     +'<div class="it"><span class="il">كل المتدربين المسجّلين</span><b>'+fmtN(allN)+'</b><span class="is">'+plural(cAll.length,"دورة","دورات")+' مكتوب لها العدد</span></div>'
     +'</div></div>';
   h+=secHead("","مؤشرات المهام العامة",plural(ts.length,"مهمة","مهام")+" عامة مضافة");
